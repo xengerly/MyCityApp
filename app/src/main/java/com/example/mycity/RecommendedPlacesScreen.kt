@@ -5,9 +5,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.items
@@ -40,6 +42,7 @@ import com.example.mycity.PlaceInformation.categoryPlaces
 @Composable
 fun Places(
     categoryId: String,
+    onPlaceClick: (Place) -> Unit,
     onBackClick: () -> Unit,
     appViewModel: CategoriesViewModel = viewModel()
 ) {
@@ -62,6 +65,7 @@ fun Places(
             items(appViewModel.getPlacesByCategoryId(categoryId)) { place ->
                 CardPlace(
                     place = place,
+                    onPlaceClick = onPlaceClick,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(8.dp)
@@ -74,18 +78,18 @@ fun Places(
 @Composable
 private fun CardPlace(
     place: Place,
-    //onPlaceClick: (Place) -> Unit,
+    onPlaceClick: (Place) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(
-        onClick = { },
+        onClick = { onPlaceClick(place) },
         modifier = modifier
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Image(
                 painter = painterResource(place.placeImage),
                 contentDescription = null,
-                modifier = Modifier.size(72.dp)
+                modifier = Modifier.fillMaxHeight().width(125.dp)
             )
             Text(
                 text = stringResource(place.placeName),
@@ -99,5 +103,5 @@ private fun CardPlace(
 @Composable
 fun PreviewCardPlace() {
 
-    Places(categoryId = "Парки", onBackClick = {},)
+    Places(categoryId = "Парки", onBackClick = {}, onPlaceClick = {})
 }

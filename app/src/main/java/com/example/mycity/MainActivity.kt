@@ -1,10 +1,12 @@
 package com.example.mycity
 
 import android.R.attr.category
+import android.annotation.SuppressLint
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
@@ -27,9 +29,11 @@ class MainActivity : ComponentActivity() {
 }
 
 
+@SuppressLint("ViewModelConstructorInComposable")
 @Composable
 fun AppNavigation(
-    navHost: NavHostController = rememberNavController()
+    navHost: NavHostController = rememberNavController(),
+    viewModel: CategoriesViewModel = viewModel()
 ) {
 
 
@@ -48,6 +52,9 @@ fun AppNavigation(
             Places(
                 categoryId = categoryId,
                 onBackClick = { navHost.popBackStack() },
+                onPlaceClick = { placeId ->
+                    navHost.navigate("recommendations/${categoryId}/${placeId.id}")
+                }
 
             )
         }
@@ -55,6 +62,19 @@ fun AppNavigation(
         composable(route = "recommendations/{categoryId}/{placeId}") { backStackEntry ->
             val categoryId = backStackEntry.arguments?.getString("categoryId") ?: ""
             val placeId = backStackEntry.arguments?.getString("placeId") ?: ""
+
+            val places = viewModel.getPlaceById(placeId = placeId, categoryId = categoryId)
+
+            if (places != null) {
+                PlaceInfo(
+                    place = places,
+                    onBackClick = { navHost.popBackStack() }
+                )
+            } else {
+                Text(
+                    text = "Ошибка :("
+                )
+            }
 
 
         }
