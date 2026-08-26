@@ -7,7 +7,11 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.Text
+import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
+import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
+import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.autofill.ContentType
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -17,24 +21,31 @@ import com.example.mycity.ui.theme.MyCityTheme
 
 
 class MainActivity : ComponentActivity() {
+    @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             MyCityTheme {
-                AppNavigation()
+                val windowSize = calculateWindowSizeClass(this)
+                AppNavigation(windowSize = windowSize.widthSizeClass)
             }
         }
     }
 }
 
 
-@SuppressLint("ViewModelConstructorInComposable")
 @Composable
 fun AppNavigation(
     navHost: NavHostController = rememberNavController(),
+    windowSize: WindowWidthSizeClass,
     viewModel: CategoriesViewModel = viewModel()
 ) {
+
+    val contentType: MyCityContentType = when (windowSize) {
+        WindowWidthSizeClass.Expanded -> MyCityContentType.LIST_AND_DETAILS
+        else -> MyCityContentType.LIST_ONLY
+    }
 
 
     NavHost(navController = navHost, startDestination = "categories") {
