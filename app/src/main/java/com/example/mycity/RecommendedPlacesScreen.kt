@@ -44,7 +44,8 @@ fun Places(
     categoryId: String,
     onPlaceClick: (Place) -> Unit,
     onBackClick: () -> Unit,
-    appViewModel: CategoriesViewModel = viewModel()
+    appViewModel: CategoriesViewModel = viewModel(),
+    modifier: Modifier = Modifier
 ) {
     Scaffold(
         topBar = {
@@ -59,7 +60,8 @@ fun Places(
                     }
                 }
             )
-        }
+        },
+        modifier = modifier
     ) { innerPadding ->
         LazyColumn(contentPadding = innerPadding) {
             items(appViewModel.getPlacesByCategoryId(categoryId)) { place ->
@@ -89,7 +91,9 @@ private fun CardPlace(
             Image(
                 painter = painterResource(place.placeImage),
                 contentDescription = null,
-                modifier = Modifier.fillMaxHeight().width(125.dp)
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .width(125.dp)
             )
             Text(
                 text = stringResource(place.placeName),

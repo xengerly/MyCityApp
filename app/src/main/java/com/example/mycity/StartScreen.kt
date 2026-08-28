@@ -29,7 +29,8 @@ import com.example.mycity.PlaceInformation.places
 @Composable
 fun CategoriesScreen(
     onCategoryClick: (CategoryOfPlaces) -> Unit,
-    appViewModel: CategoriesViewModel = viewModel()
+    appViewModel: CategoriesViewModel = viewModel(),
+    modifier: Modifier = Modifier
 ) {
 
     Scaffold(
@@ -37,7 +38,8 @@ fun CategoriesScreen(
             TopAppBar(
                 title = { Text(text = "Рекомендуемые места") }
             )
-        }
+        },
+        modifier = modifier
     )
     { innerPadding ->
         LazyColumn(contentPadding = innerPadding) {

@@ -10,7 +10,9 @@ class CategoriesViewModel : ViewModel() {
 
     val categories: List<CategoryOfPlaces> = PlaceInformation.places
     val placesCategory: Map<String, List<Place>> = PlaceInformation.categoryPlaces
-    var selectedPlace: Place? by mutableStateOf(null)ё
+    var selectedCategory: CategoryOfPlaces? by mutableStateOf(null)
+    var selectedPlace: Place? by mutableStateOf(null)
+
 
     fun getPlacesByCategoryId(categoryId: String): List<Place> {
         return placesCategory[categoryId] ?: emptyList()
@@ -20,6 +22,9 @@ class CategoriesViewModel : ViewModel() {
         return getPlacesByCategoryId(categoryId).find { it.id == placeId}
     }
 
+    fun getSelectCategory(category: CategoryOfPlaces){
+        selectedCategory = category
+    }
     fun getSelectedPlace(placeId: String, categoryId: String){
         selectedPlace = getPlaceById(placeId, categoryId)
     }

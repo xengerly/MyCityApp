@@ -30,7 +30,8 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun PlaceInfo(
     place: Place,
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
 
     val scrollState = rememberScrollState()
@@ -48,7 +49,8 @@ fun PlaceInfo(
                     }
                 }
             )
-        }
+        },
+        modifier = modifier
     ) { innerPadding ->
         Column(
             modifier = Modifier
