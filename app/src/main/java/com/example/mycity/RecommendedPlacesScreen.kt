@@ -43,7 +43,7 @@ import com.example.mycity.PlaceInformation.categoryPlaces
 fun Places(
     categoryId: String,
     onPlaceClick: (Place) -> Unit,
-    onBackClick: () -> Unit,
+    onBackClick: (() -> Unit)? = null,
     appViewModel: CategoriesViewModel = viewModel(),
     modifier: Modifier = Modifier
 ) {
@@ -52,12 +52,17 @@ fun Places(
             TopAppBar(
                 title = { Text("$categoryId") },
                 navigationIcon = {
-                    IconButton(onClick = onBackClick) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Назад"
-                        )
+                    if (onBackClick == null){
+
+                    }else{
+                        IconButton(onClick = onBackClick) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = "Назад"
+                            )
+                        }
                     }
+
                 }
             )
         },

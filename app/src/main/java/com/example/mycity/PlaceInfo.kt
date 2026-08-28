@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun PlaceInfo(
     place: Place,
-    onBackClick: () -> Unit,
+    onBackClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
 
@@ -41,11 +41,15 @@ fun PlaceInfo(
             TopAppBar(
                 title = { Text(text = stringResource(place.placeName)) },
                 navigationIcon = {
-                    IconButton(onClick = { onBackClick() }) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Назад"
-                        )
+                    if (onBackClick == null){
+
+                    }else{
+                        IconButton(onClick = { onBackClick() }) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = "Назад"
+                            )
+                        }
                     }
                 }
             )

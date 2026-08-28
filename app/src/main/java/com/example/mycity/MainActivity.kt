@@ -65,14 +65,12 @@ fun AppNavigation(
                     viewModel.getSelectedPlace(place.id, viewModel.selectedCategory?.id ?: "")
                 },
                 appViewModel = viewModel,
-                onBackClick = { viewModel.selectedPlace = null },
                 modifier = Modifier.weight(2f)
             )
 
             viewModel.selectedPlace?.let { place ->
                 PlaceInfo(
                     place = place,
-                    onBackClick = { viewModel.selectedPlace = null },
                     modifier = Modifier.weight(3f)
                 )
             } ?: Spacer(modifier = Modifier.weight(3f))
