@@ -12,6 +12,7 @@ import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSiz
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -29,8 +30,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MyCityTheme {
+                val viewModel: CategoriesViewModel = viewModel()
                 val windowSize = calculateWindowSizeClass(this)
-                AppNavigation(windowSize = windowSize.widthSizeClass)
+                AppNavigation(windowSize = windowSize.widthSizeClass, viewModel = viewModel)
             }
         }
     }
@@ -41,7 +43,7 @@ class MainActivity : ComponentActivity() {
 fun AppNavigation(
     navHost: NavHostController = rememberNavController(),
     windowSize: WindowWidthSizeClass,
-    viewModel: CategoriesViewModel = viewModel(),
+    viewModel: CategoriesViewModel
 ) {
 
     val contentType: MyCityContentType = when (windowSize) {
@@ -74,16 +76,25 @@ fun AppNavigation(
                     modifier = Modifier.weight(3f)
                 )
             } ?: Spacer(modifier = Modifier.weight(3f))
-
-
         }
     } else {
         NavHost(navController = navHost, startDestination = "categories") {
+
             composable("categories") {
+
+                LaunchedEffect(Unit) {
+                    if (viewModel.selectedPlace != null) {
+                        navHost.navigate("recommendations/${viewModel.selectedCategory?.id}/${viewModel.selectedPlace?.id}")
+                    } else if (viewModel.selectedCategory != null) {
+                        navHost.navigate("recommendations/${viewModel.selectedCategory?.id}")
+                    }
+                }
+
                 CategoriesScreen(
                     onCategoryClick = { category ->
                         navHost.navigate("recommendations/${category.id}")
-                    }
+                    },
+                    appViewModel = viewModel
                 )
             }
 
@@ -92,10 +103,15 @@ fun AppNavigation(
 
                 Places(
                     categoryId = categoryId,
-                    onBackClick = { navHost.popBackStack() },
+                    onBackClick = {
+                        viewModel.selectedCategory = null
+                        navHost.popBackStack()
+                    },
                     onPlaceClick = { place ->
+                        viewModel.getSelectedPlace(place.id, categoryId)
                         navHost.navigate("recommendations/${categoryId}/${place.id}")
-                    }
+                    },
+                    appViewModel = viewModel
 
                 )
             }
@@ -104,12 +120,18 @@ fun AppNavigation(
                 val categoryId = backStackEntry.arguments?.getString("categoryId") ?: ""
                 val placeId = backStackEntry.arguments?.getString("placeId") ?: ""
 
-                val places = viewModel.getPlaceById(placeId = placeId, categoryId = categoryId)
+                val places = viewModel.selectedPlace ?: viewModel.getPlaceById(
+                    placeId = placeId,
+                    categoryId = categoryId
+                )
 
                 if (places != null) {
                     PlaceInfo(
                         place = places,
-                        onBackClick = { navHost.popBackStack() }
+                        onBackClick = {
+                            viewModel.selectedPlace = null
+                            navHost.popBackStack()
+                        }
                     )
                 } else {
                     Text(
@@ -121,15 +143,15 @@ fun AppNavigation(
             }
         }
     }
-
 }
 
 
-@Preview(widthDp = 1000)
+@Preview(widthDp = 700)
 @Composable
-fun ExpandedPreview(){
+fun ExpandedPreview() {
     AppNavigation(
-        windowSize = WindowWidthSizeClass.Expanded
+        windowSize = WindowWidthSizeClass.Compact,
+        viewModel = viewModel()
     )
 }
 

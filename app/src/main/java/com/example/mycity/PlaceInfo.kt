@@ -41,9 +41,7 @@ fun PlaceInfo(
             TopAppBar(
                 title = { Text(text = stringResource(place.placeName)) },
                 navigationIcon = {
-                    if (onBackClick == null){
-
-                    }else{
+                    if (onBackClick != null){
                         IconButton(onClick = { onBackClick() }) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,

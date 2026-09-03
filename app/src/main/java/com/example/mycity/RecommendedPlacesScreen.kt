@@ -32,6 +32,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -44,17 +45,23 @@ fun Places(
     categoryId: String,
     onPlaceClick: (Place) -> Unit,
     onBackClick: (() -> Unit)? = null,
-    appViewModel: CategoriesViewModel = viewModel(),
+    appViewModel: CategoriesViewModel,
     modifier: Modifier = Modifier
 ) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("$categoryId") },
+                title = {
+                    when(categoryId){
+                        "water_parks" -> Text("Аквапарк")
+                        "parks" -> Text("Парки")
+                        "mall" -> Text("Торговые центры")
+                        "coffee_shop" -> Text("Кофейни")
+                        "theater" -> Text("Театры")
+                    }
+                },
                 navigationIcon = {
-                    if (onBackClick == null){
-
-                    }else{
+                    if (onBackClick != null) {
                         IconButton(onClick = onBackClick) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
@@ -62,7 +69,6 @@ fun Places(
                             )
                         }
                     }
-
                 }
             )
         },
@@ -102,6 +108,7 @@ private fun CardPlace(
             )
             Text(
                 text = stringResource(place.placeName),
+                color = Color.Black,
                 modifier = Modifier.padding(start = 16.dp)
             )
         }
@@ -112,5 +119,5 @@ private fun CardPlace(
 @Composable
 fun PreviewCardPlace() {
 
-    Places(categoryId = "Парки", onBackClick = {}, onPlaceClick = {})
+    Places(categoryId = "Парки", onBackClick = {}, onPlaceClick = {}, appViewModel = viewModel())
 }

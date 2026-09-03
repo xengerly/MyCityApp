@@ -17,8 +17,12 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -29,7 +33,7 @@ import com.example.mycity.PlaceInformation.places
 @Composable
 fun CategoriesScreen(
     onCategoryClick: (CategoryOfPlaces) -> Unit,
-    appViewModel: CategoriesViewModel = viewModel(),
+    appViewModel: CategoriesViewModel,
     modifier: Modifier = Modifier
 ) {
 
@@ -76,6 +80,7 @@ private fun CardCategoryOfPlaces(
             )
             Text(
                 text = stringResource(category.categoryName),
+                color = Color.Black,
                 modifier = Modifier.padding(start = 16.dp)
             )
         }
