@@ -13,6 +13,8 @@ import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -46,6 +48,9 @@ fun AppNavigation(
     viewModel: CategoriesViewModel
 ) {
 
+    val selectedCategory = viewModel.selectedCategory
+    val selectedPlace = viewModel.selectedPlace
+
     val contentType: MyCityContentType = when (windowSize) {
         WindowWidthSizeClass.Expanded -> MyCityContentType.LIST_AND_DETAILS
         else -> MyCityContentType.LIST_ONLY
@@ -70,7 +75,8 @@ fun AppNavigation(
                 modifier = Modifier.weight(2f)
             )
 
-            viewModel.selectedPlace?.let { place ->
+
+            selectedPlace?.let { place ->
                 PlaceInfo(
                     place = place,
                     modifier = Modifier.weight(3f)
@@ -80,18 +86,20 @@ fun AppNavigation(
     } else {
         NavHost(navController = navHost, startDestination = "categories") {
 
-            composable("categories") {
+            composable("categories") { backStackEntry ->
+                val entryId = backStackEntry.id
 
-                LaunchedEffect(Unit) {
-                    if (viewModel.selectedPlace != null) {
+                LaunchedEffect(entryId) {
+                    if (selectedPlace != null) {
                         navHost.navigate("recommendations/${viewModel.selectedCategory?.id}/${viewModel.selectedPlace?.id}")
-                    } else if (viewModel.selectedCategory != null) {
+                    } else if (selectedCategory != null) {
                         navHost.navigate("recommendations/${viewModel.selectedCategory?.id}")
                     }
                 }
 
                 CategoriesScreen(
                     onCategoryClick = { category ->
+                        viewModel.getSelectCategory(category)
                         navHost.navigate("recommendations/${category.id}")
                     },
                     appViewModel = viewModel
@@ -104,7 +112,7 @@ fun AppNavigation(
                 Places(
                     categoryId = categoryId,
                     onBackClick = {
-                        viewModel.selectedCategory = null
+                        viewModel.clearSelectedPlace()
                         navHost.popBackStack()
                     },
                     onPlaceClick = { place ->
@@ -129,7 +137,7 @@ fun AppNavigation(
                     PlaceInfo(
                         place = places,
                         onBackClick = {
-                            viewModel.selectedPlace = null
+                            viewModel.clearSelectedPlace()
                             navHost.popBackStack()
                         }
                     )

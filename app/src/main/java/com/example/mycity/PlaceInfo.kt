@@ -1,7 +1,6 @@
 package com.example.mycity
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,7 +40,7 @@ fun PlaceInfo(
             TopAppBar(
                 title = { Text(text = stringResource(place.placeName)) },
                 navigationIcon = {
-                    if (onBackClick != null){
+                    if (onBackClick != null) {
                         IconButton(onClick = { onBackClick() }) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
@@ -69,11 +68,11 @@ fun PlaceInfo(
 
             )
 
-                Text(
-                    text = stringResource(place.description),
-                    fontSize = 18.sp,
-                    modifier = Modifier.padding(8.dp)
-                )
+            Text(
+                text = stringResource(place.description),
+                fontSize = 18.sp,
+                modifier = Modifier.padding(8.dp)
+            )
         }
     }
 }

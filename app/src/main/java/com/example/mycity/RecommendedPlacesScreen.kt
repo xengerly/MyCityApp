@@ -53,7 +53,7 @@ fun Places(
             TopAppBar(
                 title = {
                     when(categoryId){
-                        "water_parks" -> Text("Аквапарк")
+                        "water_parks" -> Text("Аквапарки")
                         "parks" -> Text("Парки")
                         "mall" -> Text("Торговые центры")
                         "coffee_shop" -> Text("Кофейни")
