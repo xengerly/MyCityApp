@@ -67,4 +67,9 @@ class CategoriesViewModel(private val savedStateHandle: SavedStateHandle) : View
         selectedPlaceId = null
         savedStateHandle.remove<String>("selected_place_id")
     }
+
+    fun clearSelectedCategory(){
+
+    }
+
 }

@@ -87,15 +87,6 @@ fun AppNavigation(
         NavHost(navController = navHost, startDestination = "categories") {
 
             composable("categories") { backStackEntry ->
-                val entryId = backStackEntry.id
-
-                LaunchedEffect(entryId) {
-                    if (selectedPlace != null) {
-                        navHost.navigate("recommendations/${viewModel.selectedCategory?.id}/${viewModel.selectedPlace?.id}")
-                    } else if (selectedCategory != null) {
-                        navHost.navigate("recommendations/${viewModel.selectedCategory?.id}")
-                    }
-                }
 
                 CategoriesScreen(
                     onCategoryClick = { category ->
